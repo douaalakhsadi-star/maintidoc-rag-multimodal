@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: maintidoc
+      POSTGRES_USER: maintidoc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-maintidoc_local}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - maintidoc_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maintidoc -d maintidoc"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  maintidoc_pg:
