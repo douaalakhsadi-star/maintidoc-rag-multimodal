@@ -1,0 +1,2 @@
+{"query_id":"q001","query":"Que représente la figure 1 ?","passage_id":"p001","passage":"Figure 1: The Transformer - model architecture.","source":"attention is all you need (2).pdf","page":3,"relevance":2,"verified":true}
+{"query_id":"q001","query":"Que représente la figure 1 ?","passage_id":"p002","passage":"Transformer (big): EN-DE 28.4; EN-FR 41.0.","source":"attention is all you need (2).pdf","page":8,"relevance":0,"verified":true}

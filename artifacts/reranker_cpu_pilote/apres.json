@@ -1,0 +1,102 @@
+{
+  "mean": {
+    "ndcg_at_5": 1.0,
+    "mrr_at_5_label_2": 1.0
+  },
+  "per_query": [
+    {
+      "query_id": "1499a7cfc592:encoder",
+      "query": "Combien de couches composent l’encodeur et quelles sont ses sous-couches ?",
+      "ndcg_at_5": 1.0,
+      "mrr_at_5_label_2": 1.0,
+      "candidates": [
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:39",
+          "label": 1,
+          "score": 4.119799613952637,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:25",
+          "label": 1,
+          "score": 1.566448450088501,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:40",
+          "label": 0,
+          "score": -3.0521657466888428,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:119",
+          "label": 0,
+          "score": -4.613375186920166,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:2",
+          "label": 0,
+          "score": -5.113142967224121,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:165",
+          "label": 0,
+          "score": -5.002522945404053,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:supplement_encoder_pages_2_3",
+          "label": 2,
+          "score": 7.047060966491699,
+          "manual_supplement": true
+        }
+      ]
+    },
+    {
+      "query_id": "1499a7cfc592:residual",
+      "query": "Comment les connexions résiduelles et la normalisation sont-elles appliquées ?",
+      "ndcg_at_5": 1.0,
+      "mrr_at_5_label_2": 1.0,
+      "candidates": [
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:38",
+          "label": 2,
+          "score": 1.8781344890594482,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:40",
+          "label": 2,
+          "score": 3.7992806434631348,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:127",
+          "label": 2,
+          "score": 0.7249428033828735,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:188",
+          "label": 0,
+          "score": -6.7834153175354,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:169",
+          "label": 0,
+          "score": -6.560792922973633,
+          "manual_supplement": false
+        },
+        {
+          "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:168",
+          "label": 0,
+          "score": -7.1844305992126465,
+          "manual_supplement": false
+        }
+      ]
+    }
+  ]
+}
