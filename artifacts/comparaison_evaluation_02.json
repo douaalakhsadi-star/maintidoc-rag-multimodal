@@ -1,0 +1,965 @@
+{
+  "base_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "base_revision": "d4be7629a38de7d68378c2f0de8d7ddd8cd756dd",
+  "trained_model": "C:\\Users\\HP\\Desktop\\MaintiDoc_Etape1\\maintidoc\\artifacts\\reranker_cpu_pilote\\model",
+  "dataset_sha256": "9fdf509ae62fecd86b889a37c61600866da75bd40a40c8583cdf6d8baf2fb619",
+  "sufficient_candidate_coverage": 0.9,
+  "shared_training_passage_ids": [
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:110",
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:113",
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:125",
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:147",
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:162",
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:51",
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:52",
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:83",
+    "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:85"
+  ],
+  "before": {
+    "summary": {
+      "ndcg_at_5_all_questions": 0.9142342630417926,
+      "mrr_at_5_on_questions_with_label_2": 0.8888888888888888,
+      "mrr_eligible_questions": 9,
+      "questions_without_seen_training_passages": 2
+    },
+    "per_query": [
+      {
+        "query_id": "1499a7cfc592:eval02_adam",
+        "query": "Quels parametres beta1, beta2 et epsilon sont utilises pour Adam ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:125",
+            "label": 2,
+            "score": 2.8965952396392822,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:165",
+            "label": 0,
+            "score": -5.623671531677246,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:137",
+            "label": 0,
+            "score": -5.999989986419678,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:136",
+            "label": 0,
+            "score": -6.161139011383057,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:147",
+            "label": 0,
+            "score": -6.42484188079834,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:25",
+            "label": 0,
+            "score": -6.66703462600708,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_batch",
+        "query": "Comment les exemples sont-ils regroupes en lots et combien de tokens contient un lot ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:123",
+            "label": 2,
+            "score": -1.460308313369751,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:122",
+            "label": 0,
+            "score": -3.5596065521240234,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:41",
+            "label": 0,
+            "score": -3.898745536804199,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:104",
+            "label": 0,
+            "score": -5.69009256362915,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:113",
+            "label": 0,
+            "score": -6.35709810256958,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:18",
+            "label": 0,
+            "score": -6.4112229347229,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_beam",
+        "query": "Quelle taille de faisceau et quelle penalite de longueur sont utilisees pour la traduction ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:143",
+            "label": 2,
+            "score": 1.3702534437179565,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:167",
+            "label": 0,
+            "score": -3.9387614727020264,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:136",
+            "label": 0,
+            "score": -5.2061381340026855,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:137",
+            "label": 0,
+            "score": -5.552994728088379,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:52",
+            "label": 0,
+            "score": -5.807590007781982,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:189",
+            "label": 0,
+            "score": -7.6234564781188965,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_bpe",
+        "query": "Comment le vocabulaire anglais-allemand est-il construit et quelle est sa taille ?",
+        "ndcg_at_5": 0.6590018048024133,
+        "mrr_at_5_label_2": 0.5,
+        "has_sufficient_candidate": true,
+        "has_training_passage": false,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:123",
+            "label": 0,
+            "score": -0.5161852240562439,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:122",
+            "label": 2,
+            "score": -4.727284908294678,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:161",
+            "label": 1,
+            "score": -7.216948986053467,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:104",
+            "label": 0,
+            "score": -7.563848972320557,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:199",
+            "label": 0,
+            "score": -8.950636863708496,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:189",
+            "label": 0,
+            "score": -9.295269012451172,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_checkpoints",
+        "query": "Combien de checkpoints sont moyennes pour les modeles de base et les grands modeles ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:143",
+            "label": 2,
+            "score": 9.334437370300293,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:125",
+            "label": 0,
+            "score": 1.4303698539733887,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:124",
+            "label": 0,
+            "score": 1.2750043869018555,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:127",
+            "label": 0,
+            "score": -2.9993691444396973,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:118",
+            "label": 0,
+            "score": -5.282604694366455,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:121",
+            "label": 0,
+            "score": -8.482821464538574,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_complexity",
+        "query": "Comment les complexites par couche de la self-attention et des couches recurrentes se comparent-elles ?",
+        "ndcg_at_5": 0.8772153153380493,
+        "mrr_at_5_label_2": null,
+        "has_sufficient_candidate": false,
+        "has_training_passage": false,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:104",
+            "label": 1,
+            "score": 6.344407558441162,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:103",
+            "label": 0,
+            "score": 4.497316360473633,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:120",
+            "label": 0,
+            "score": 3.3494699001312256,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:106",
+            "label": 1,
+            "score": -0.5745505690574646,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:121",
+            "label": 0,
+            "score": -4.398441314697266,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:146",
+            "label": 0,
+            "score": -7.371694087982178,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_ffn",
+        "query": "Quelles transformations et quelle activation composent le reseau feed-forward ?",
+        "ndcg_at_5": 0.6309297535714574,
+        "mrr_at_5_label_2": 0.5,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:38",
+            "label": 0,
+            "score": -0.8931224942207336,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:83",
+            "label": 2,
+            "score": -1.126884937286377,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:53",
+            "label": 0,
+            "score": -2.791696071624756,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:15",
+            "label": 0,
+            "score": -5.446420192718506,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:192",
+            "label": 0,
+            "score": -6.265100002288818,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:102",
+            "label": 0,
+            "score": -6.539357662200928,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_hardware",
+        "query": "Quel materiel est utilise pour entrainer les modeles et combien de temps dure l entrainement du modele de base ?",
+        "ndcg_at_5": 0.9751957567060058,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:124",
+            "label": 2,
+            "score": 5.322768688201904,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:141",
+            "label": 1,
+            "score": 2.129697561264038,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:4",
+            "label": 0,
+            "score": -1.5877442359924316,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:18",
+            "label": 1,
+            "score": -2.376922845840454,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:162",
+            "label": 1,
+            "score": -5.934195041656494,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:211",
+            "label": 0,
+            "score": -9.892465591430664,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_warmup",
+        "query": "Combien de pas de warmup sont utilises pour le taux d apprentissage ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:126",
+            "label": 2,
+            "score": 3.303537130355835,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:125",
+            "label": 0,
+            "score": -4.023500919342041,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:124",
+            "label": 0,
+            "score": -4.877709865570068,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:110",
+            "label": 0,
+            "score": -6.80000114440918,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:195",
+            "label": 0,
+            "score": -7.653975009918213,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:101",
+            "label": 0,
+            "score": -8.989346504211426,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_weights",
+        "query": "Quelles matrices de poids sont partagees entre les embeddings et la sortie ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:85",
+            "label": 2,
+            "score": 2.617474317550659,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:39",
+            "label": 0,
+            "score": -3.0446629524230957,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:165",
+            "label": 0,
+            "score": -3.2504167556762695,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:52",
+            "label": 0,
+            "score": -3.4684641361236572,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:23",
+            "label": 0,
+            "score": -5.496192455291748,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:51",
+            "label": 0,
+            "score": -6.123951435089111,
+            "seen_in_training": true
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "summary": {
+      "ndcg_at_5_all_questions": 0.9142342630417926,
+      "mrr_at_5_on_questions_with_label_2": 0.8888888888888888,
+      "mrr_eligible_questions": 9,
+      "questions_without_seen_training_passages": 2
+    },
+    "per_query": [
+      {
+        "query_id": "1499a7cfc592:eval02_adam",
+        "query": "Quels parametres beta1, beta2 et epsilon sont utilises pour Adam ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:125",
+            "label": 2,
+            "score": 3.626915693283081,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:165",
+            "label": 0,
+            "score": -6.359615325927734,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:137",
+            "label": 0,
+            "score": -6.843755722045898,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:136",
+            "label": 0,
+            "score": -6.988924503326416,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:147",
+            "label": 0,
+            "score": -7.306728839874268,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:25",
+            "label": 0,
+            "score": -7.562612533569336,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_batch",
+        "query": "Comment les exemples sont-ils regroupes en lots et combien de tokens contient un lot ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:123",
+            "label": 2,
+            "score": -1.7827370166778564,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:122",
+            "label": 0,
+            "score": -4.438482761383057,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:41",
+            "label": 0,
+            "score": -4.5105695724487305,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:104",
+            "label": 0,
+            "score": -6.568018913269043,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:113",
+            "label": 0,
+            "score": -7.301819801330566,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:18",
+            "label": 0,
+            "score": -7.323884963989258,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_beam",
+        "query": "Quelle taille de faisceau et quelle penalite de longueur sont utilisees pour la traduction ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:143",
+            "label": 2,
+            "score": 1.6736869812011719,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:167",
+            "label": 0,
+            "score": -4.339355945587158,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:136",
+            "label": 0,
+            "score": -5.721922874450684,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:137",
+            "label": 0,
+            "score": -6.138848304748535,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:52",
+            "label": 0,
+            "score": -6.625937461853027,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:189",
+            "label": 0,
+            "score": -8.547514915466309,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_bpe",
+        "query": "Comment le vocabulaire anglais-allemand est-il construit et quelle est sa taille ?",
+        "ndcg_at_5": 0.6590018048024133,
+        "mrr_at_5_label_2": 0.5,
+        "has_sufficient_candidate": true,
+        "has_training_passage": false,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:123",
+            "label": 0,
+            "score": -0.6232087016105652,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:122",
+            "label": 2,
+            "score": -5.839661121368408,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:161",
+            "label": 1,
+            "score": -8.320663452148438,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:104",
+            "label": 0,
+            "score": -8.483555793762207,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:199",
+            "label": 0,
+            "score": -9.711319923400879,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:189",
+            "label": 0,
+            "score": -9.968793869018555,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_checkpoints",
+        "query": "Combien de checkpoints sont moyennes pour les modeles de base et les grands modeles ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:143",
+            "label": 2,
+            "score": 9.87479305267334,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:125",
+            "label": 0,
+            "score": 1.8986270427703857,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:124",
+            "label": 0,
+            "score": 1.4781031608581543,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:127",
+            "label": 0,
+            "score": -3.7738258838653564,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:118",
+            "label": 0,
+            "score": -6.110065460205078,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:121",
+            "label": 0,
+            "score": -9.427755355834961,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_complexity",
+        "query": "Comment les complexites par couche de la self-attention et des couches recurrentes se comparent-elles ?",
+        "ndcg_at_5": 0.8772153153380493,
+        "mrr_at_5_label_2": null,
+        "has_sufficient_candidate": false,
+        "has_training_passage": false,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:104",
+            "label": 1,
+            "score": 7.30632209777832,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:103",
+            "label": 0,
+            "score": 5.6272783279418945,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:120",
+            "label": 0,
+            "score": 3.9129936695098877,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:106",
+            "label": 1,
+            "score": -0.594761312007904,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:121",
+            "label": 0,
+            "score": -5.1945905685424805,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:146",
+            "label": 0,
+            "score": -8.338367462158203,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_ffn",
+        "query": "Quelles transformations et quelle activation composent le reseau feed-forward ?",
+        "ndcg_at_5": 0.6309297535714574,
+        "mrr_at_5_label_2": 0.5,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:38",
+            "label": 0,
+            "score": -0.9181248545646667,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:83",
+            "label": 2,
+            "score": -1.0573272705078125,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:53",
+            "label": 0,
+            "score": -3.266601324081421,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:15",
+            "label": 0,
+            "score": -6.142428398132324,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:192",
+            "label": 0,
+            "score": -7.09371280670166,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:102",
+            "label": 0,
+            "score": -7.468520641326904,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_hardware",
+        "query": "Quel materiel est utilise pour entrainer les modeles et combien de temps dure l entrainement du modele de base ?",
+        "ndcg_at_5": 0.9751957567060058,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:124",
+            "label": 2,
+            "score": 6.0674567222595215,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:141",
+            "label": 1,
+            "score": 2.6734468936920166,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:4",
+            "label": 0,
+            "score": -1.8963497877120972,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:18",
+            "label": 1,
+            "score": -2.8025639057159424,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:162",
+            "label": 1,
+            "score": -6.898979187011719,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:211",
+            "label": 0,
+            "score": -10.379530906677246,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_warmup",
+        "query": "Combien de pas de warmup sont utilises pour le taux d apprentissage ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:126",
+            "label": 2,
+            "score": 3.6801674365997314,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:125",
+            "label": 0,
+            "score": -4.5543293952941895,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:124",
+            "label": 0,
+            "score": -5.61782693862915,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:110",
+            "label": 0,
+            "score": -7.837187767028809,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:195",
+            "label": 0,
+            "score": -8.536747932434082,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:101",
+            "label": 0,
+            "score": -9.830079078674316,
+            "seen_in_training": false
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:eval02_weights",
+        "query": "Quelles matrices de poids sont partagees entre les embeddings et la sortie ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "has_sufficient_candidate": true,
+        "has_training_passage": true,
+        "ranking": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:85",
+            "label": 2,
+            "score": 2.968061923980713,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:165",
+            "label": 0,
+            "score": -3.3334901332855225,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:39",
+            "label": 0,
+            "score": -3.415039539337158,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:52",
+            "label": 0,
+            "score": -3.980175495147705,
+            "seen_in_training": true
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:23",
+            "label": 0,
+            "score": -6.416201591491699,
+            "seen_in_training": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:51",
+            "label": 0,
+            "score": -7.066494464874268,
+            "seen_in_training": true
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Assistant labels, not independent human validation.",
+    "Same document as training and some passages previously seen.",
+    "MRR excludes queries with no label-2 candidate; nDCG uses graded 0/1/2 gains.",
+    "Lexical/random fixed candidates; not an end-to-end retrieval evaluation.",
+    "No retraining or automatic model replacement."
+  ]
+}

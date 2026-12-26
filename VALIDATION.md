@@ -138,3 +138,26 @@ Limite restante : distinguer explicitement l’absence d’information d’un pr
 Le pipeline a indexé le PDF complet et produit des réponses vérifiables dans plusieurs scénarios. Les principaux composants de l’étape 1 fonctionnent, avec des limites documentées sur les descriptions visuelles et la fidélité de génération.
 
 Le fine-tuning, MCP, les tickets de maintenance et les clients Telegram/Discord ne font pas partie de cette validation.
+## Étape 2 — Premier essai de fine-tuning du reranker
+
+- Modèle : cross-encoder/mmarco-mMiniLMv2-L12-H384-v1.
+- Entraînement sur CPU : 2 époques, adaptation des deux dernières couches et de la tête de classement.
+- Données d’entraînement : 33 exemples pour 6 questions.
+- Évaluation : 13 exemples pour 2 questions distinctes de l’entraînement.
+- Annotations relues par l’assistant ; absence de validation humaine indépendante.
+- nDCG@5 : 1,0 avant et après.
+- MRR@5, avec pertinence 2 : 1,0 avant et après.
+- Conclusion : entraînement exécuté, mais aucune amélioration mesurée sur ce petit test.
+- Limites : un seul document, deux questions d’évaluation et présence de passages ajoutés manuellement.
+- Le reranker adapté n’est pas intégré au RAG.
+- Suite prévue : élargir l’évaluation avant toute décision d’intégration.
+## Évaluation complémentaire du reranker
+
+- 60 candidats pour 10 nouvelles questions, annotés par l’assistant.
+- Comparaison des modèles figés avec le même tokenizer.
+- nDCG@5 : 0,9142 pour les deux modèles.
+- MRR@5 : 0,8889 pour les deux modèles, calculée sur les 9 questions disposant d’un candidat de pertinence 2.
+- Aucun gain mesuré après fine-tuning.
+- Limites : même document que l’entraînement, 9 passages déjà vus et seulement 2 groupes de candidats sans passage partagé.
+- Rapport : artifacts/comparaison_evaluation_02_tokenizer_commun.json.
+- Décision : ne pas remplacer le modèle initial par le modèle adapté.

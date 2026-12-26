@@ -1,0 +1,241 @@
+{
+  "base_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "revision": "d4be7629a38de7d68378c2f0de8d7ddd8cd756dd",
+  "seed": 42,
+  "epochs": 2,
+  "device": "cpu",
+  "trainable_layers": "last 2 encoder layers and classifier",
+  "max_length": 256,
+  "learning_rate": 1e-05,
+  "loss": "pairwise softplus(negative_score - positive_score)",
+  "training_pairs": 51,
+  "train_examples": 33,
+  "eval_examples": 13,
+  "train_queries": 6,
+  "eval_queries": 2,
+  "epoch_losses": [
+    0.3265197465613507,
+    0.3018986694735878
+  ],
+  "before": {
+    "mean": {
+      "ndcg_at_5": 1.0,
+      "mrr_at_5_label_2": 1.0
+    },
+    "per_query": [
+      {
+        "query_id": "1499a7cfc592:encoder",
+        "query": "Combien de couches composent l’encodeur et quelles sont ses sous-couches ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "candidates": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:39",
+            "label": 1,
+            "score": 3.468273878097534,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:25",
+            "label": 1,
+            "score": 1.293867826461792,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:40",
+            "label": 0,
+            "score": -2.5929300785064697,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:119",
+            "label": 0,
+            "score": -4.057972431182861,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:2",
+            "label": 0,
+            "score": -4.290137767791748,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:165",
+            "label": 0,
+            "score": -4.604767322540283,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:supplement_encoder_pages_2_3",
+            "label": 2,
+            "score": 6.061813831329346,
+            "manual_supplement": true
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:residual",
+        "query": "Comment les connexions résiduelles et la normalisation sont-elles appliquées ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "candidates": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:38",
+            "label": 2,
+            "score": 1.491377830505371,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:40",
+            "label": 2,
+            "score": 3.072235345840454,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:127",
+            "label": 2,
+            "score": 0.38257789611816406,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:188",
+            "label": 0,
+            "score": -5.828926086425781,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:169",
+            "label": 0,
+            "score": -5.672036647796631,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:168",
+            "label": 0,
+            "score": -6.262603282928467,
+            "manual_supplement": false
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "mean": {
+      "ndcg_at_5": 1.0,
+      "mrr_at_5_label_2": 1.0
+    },
+    "per_query": [
+      {
+        "query_id": "1499a7cfc592:encoder",
+        "query": "Combien de couches composent l’encodeur et quelles sont ses sous-couches ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "candidates": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:39",
+            "label": 1,
+            "score": 4.119799613952637,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:25",
+            "label": 1,
+            "score": 1.566448450088501,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:40",
+            "label": 0,
+            "score": -3.0521657466888428,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:119",
+            "label": 0,
+            "score": -4.613375186920166,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:2",
+            "label": 0,
+            "score": -5.113142967224121,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:165",
+            "label": 0,
+            "score": -5.002522945404053,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:supplement_encoder_pages_2_3",
+            "label": 2,
+            "score": 7.047060966491699,
+            "manual_supplement": true
+          }
+        ]
+      },
+      {
+        "query_id": "1499a7cfc592:residual",
+        "query": "Comment les connexions résiduelles et la normalisation sont-elles appliquées ?",
+        "ndcg_at_5": 1.0,
+        "mrr_at_5_label_2": 1.0,
+        "candidates": [
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:38",
+            "label": 2,
+            "score": 1.8781344890594482,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:40",
+            "label": 2,
+            "score": 3.7992806434631348,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:127",
+            "label": 2,
+            "score": 0.7249428033828735,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:188",
+            "label": 0,
+            "score": -6.7834153175354,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:169",
+            "label": 0,
+            "score": -6.560792922973633,
+            "manual_supplement": false
+          },
+          {
+            "passage_id": "50dbccbdf5d734c4ffb2d8f3af750f8b05110d2c2cbcb9a76d2c2afa80db2cf8:168",
+            "label": 0,
+            "score": -7.1844305992126465,
+            "manual_supplement": false
+          }
+        ]
+      }
+    ]
+  },
+  "versions": {
+    "torch": "2.14.1",
+    "transformers": "4.57.6",
+    "sentence-transformers": "5.7.0"
+  },
+  "data_sha256": {
+    "train_final.jsonl": "c00d7217eb00c09aae71e9ae95cab936431a8446d36763886f17842f8e307a0a",
+    "evaluation.jsonl": "764355af118f294eb2d8d719da7f4cf42e1e3174cc62e4872cb3ed5d19d3743b"
+  },
+  "limitations": [
+    "Assistant-reviewed labels; not independent human validation.",
+    "Tiny single-document pilot; two evaluation queries do not establish generalization.",
+    "Fixed candidate reranking includes manual supplements absent from the current index.",
+    "No identical passages across splits; overlapping fragments may still exist.",
+    "Final epoch used without selecting a checkpoint on the evaluation set.",
+    "Training success does not imply improved metrics; no RAG integration performed."
+  ]
+}

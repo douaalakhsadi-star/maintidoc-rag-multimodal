@@ -3,3 +3,7 @@
 __pycache__/
 data/
 .cache/
+
+artifacts/reranker_cpu_pilote/model/
+
+artifacts/reranker_cpu_pilote/model/
