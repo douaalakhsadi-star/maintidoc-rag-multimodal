@@ -161,3 +161,25 @@ Le fine-tuning, MCP, les tickets de maintenance et les clients Telegram/Discord 
 - Limites : même document que l’entraînement, 9 passages déjà vus et seulement 2 groupes de candidats sans passage partagé.
 - Rapport : artifacts/comparaison_evaluation_02_tokenizer_commun.json.
 - Décision : ne pas remplacer le modèle initial par le modèle adapté.
+## Étape 3 — Démonstration MCP et validation humaine
+
+- Serveur MCP local avec trois outils : liste des équipements, consultation des interventions et préparation d’un brouillon.
+- Agent LangChain connecté au serveur MCP et au modèle Ollama.
+- Interface Streamlit de maintenance testée séparément du RAG documentaire.
+- Historique fictif consulté avec les références INT-DEMO-001 et INT-DEMO-002.
+- Brouillon enregistré en attente d’approbation humaine.
+- Ticket de démonstration créé après confirmation dans l’interface, avec nom du validateur et horodatage.
+- Tests MCP réussis, y compris le refus des références incorrectes et de l’affirmation absolue testée.
+- Limites : données fictives, nom du validateur non authentifié, aucune connexion à une GMAO réelle.
+- Reste à réaliser : raccordement au RAG documentaire et tests du parcours combiné.
+## Étape 3 — Test de l’interface commune RAG et MCP
+
+- Recherche documentaire et consultation MCP exécutées dans la même interface.
+- Figure 1 retrouvée en page 3, avec la référence [DOC1:S1].
+- Deux interventions fictives affichées : INT-DEMO-001 et INT-DEMO-002.
+- Brouillon préparé après autorisation et demande explicite.
+- Ticket local de démonstration enregistré après validation humaine.
+- Nom du validateur, horodatage et contenu approuvé conservés.
+- Export : captures/tickets_demonstration_etape3.json.
+- Limites : données fictives, validation locale sans authentification et aucune connexion à une GMAO réelle.
+- Ces essais valident les scénarios décrits, pas tous les comportements possibles de l’agent.
