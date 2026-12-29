@@ -1,3 +1,52 @@
+# MaintiDoc — application unifiee
+
+L'interface Web, l'API et le bot Discord partagent les memes documents et droits.
+Les anciennes interfaces pedagogiques sont conservees dans `archive/`.
+
+## Lancement courant
+
+Depuis ce dossier, dans deux terminaux :
+
+```powershell
+uv run python lancer_maintidoc.py --user douaa
+uv run python bot_discord_etape4.py
+```
+
+Configuration du bot : `uv run python -m scripts.configurer_discord`.
+Les services PostgreSQL/PGVector et Ollama doivent etre disponibles.
+Ne remplacez pas une configuration locale existante sans en verifier le contenu.
+
+## Organisation actuelle
+
+- `maintidoc/` : RAG, API, identites, maintenance et transports.
+- `scripts/` : configuration, diagnostics et entrainement.
+- `tests/` : tests automatiques ; `tests/legacy/` : verification MCP historique.
+- `docs/` : guides, architecture et bilans de validation.
+- `archive/` : interfaces et prototypes des etapes precedentes.
+- `data/`, `datasets/`, `samples/`, `artifacts/`, `captures/` : donnees et preuves.
+
+## Verification
+
+```powershell
+uv run ruff check .
+uv run ruff format --check .
+uv run python -m unittest discover -s tests -v
+```
+
+Les 53 tests precedemment executés sont maintenant decouverts par cette seule
+commande. Leur execution doit etre reconfirmee apres le rangement.
+Le deploiement Docker complet et l'evaluation a grande echelle restent a terminer.
+
+Voir [le rangement](docs/ORGANISATION.md),
+[le guide Web](docs/GUIDE_INTERFACE_UNIFIEE.md) et
+[le guide Discord](docs/GUIDE_DISCORD_ETAPE4.md).
+
+---
+
+## Documentation historique de l'etape 1
+
+Les instructions suivantes concernent l'ancien prototype conserve dans `archive/etape1/`.
+
 # MaintiDoc — Étape 1 : RAG agentique multimodal
 
 Projet pédagogique correspondant à la première partie demandée par le professeur Mohamed Youssfi.
@@ -29,7 +78,7 @@ docker compose up -d
 ollama pull qwen2.5:7b
 ollama pull qwen2.5vl:3b
 .\.venv\Scripts\python.exe cli.py doctor
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run archive/etape1/app.py
 ```
 
 Si Python 3.12 est installé, remplacer `py -3.11` par `py -3.12`. Les téléchargements initiaux nécessitent Internet. Il n'y a pas de clé API payante.
@@ -68,15 +117,15 @@ Le rechargement du même contenu réutilise un index dont la signature de modèl
 
 | Fichier | Rôle |
 |---|---|
-| `app.py` | Interface Streamlit et historique de session |
+| `archive/etape1/app.py` | Interface Streamlit et historique de session |
 | `maintidoc/extract.py` | Extraction physique et manifeste JSON |
 | `maintidoc/ingest.py` | Lecteur LlamaIndex, découpage et indexation |
 | `maintidoc/models.py` | Embeddings, CLIP, descriptions visuelles |
 | `maintidoc/store.py` | Transactions et recherches PGVector |
 | `maintidoc/agent.py` | Outils LangChain et réponse fondée sur les sources |
 | `maintidoc/grounding.py` | Validation structurelle des citations |
-| `NOTE_TECHNIQUE.md` | Architecture, choix, limites et protocole de validation |
-| `VALIDATION.md` | Contrôles réellement effectués dans l'environnement de préparation |
+| `docs/NOTE_TECHNIQUE.md` | Architecture, choix, limites et protocole de validation |
+| `docs/VALIDATION.md` | Contrôles réellement effectués dans l'environnement de préparation |
 
 ## Installation et lancement avec uv
 
@@ -89,7 +138,7 @@ docker compose up -d
 ollama pull qwen2.5:7b
 ollama pull qwen2.5vl:3b
 uv run python cli.py doctor
-uv run python -m streamlit run app.py
+uv run python -m streamlit run archive/etape1/app.py
 ```
 
 La copie de `.env.example` est nécessaire uniquement à la première installation.

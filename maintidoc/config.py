@@ -1,15 +1,18 @@
-from pathlib import Path
 import os
+from pathlib import Path
+
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
-load_dotenv(ROOT / '.env')
-DATA = ROOT / 'data'
+load_dotenv(ROOT / ".env")
+DATA = ROOT / "data"
 DATA.mkdir(exist_ok=True)
-DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://maintidoc:maintidoc_local@localhost:5433/maintidoc')
-OLLAMA_URL = os.getenv('OLLAMA_URL', 'http://localhost:11434').rstrip('/')
-CHAT_MODEL = os.getenv('CHAT_MODEL', 'qwen2.5:7b')
-VISION_MODEL = os.getenv('VISION_MODEL', 'qwen2.5vl:3b')
+DATABASE_URL = os.getenv(
+    "DATABASE_URL", "postgresql://maintidoc:maintidoc_local@localhost:5433/maintidoc"
+)
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+CHAT_MODEL = os.getenv("CHAT_MODEL", "qwen2.5:7b")
+VISION_MODEL = os.getenv("VISION_MODEL", "qwen2.5vl:3b")
 # Ces modèles et dimensions font partie du format de l'index.
-TEXT_MODEL = 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'
-CLIP_MODEL = 'openai/clip-vit-base-patch32'
+TEXT_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+CLIP_MODEL = "openai/clip-vit-base-patch32"
