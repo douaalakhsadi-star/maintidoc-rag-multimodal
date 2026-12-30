@@ -1,0 +1,17 @@
+# Contexte limite aux sources necessaires. Aucun data/, .env ou jeton dans l'image.
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!maintidoc/
+!maintidoc/**
+!scripts/
+!scripts/__init__.py
+!scripts/run_container.py
+!scripts/check_docker.py
+!app_maintidoc.py
+!bot_discord_etape4.py
+**/__pycache__/**
+**/*.pyc
+**/.env
+**/.git/**

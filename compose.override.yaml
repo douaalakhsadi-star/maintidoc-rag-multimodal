@@ -1,0 +1,119 @@
+# Ce fichier complete compose.yaml. Le service db et maintidoc_pg sont conserves.
+x-application: &application
+  image: maintidoc-local:etape4
+  build:
+    context: .
+    dockerfile: Dockerfile
+  init: true
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.26
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - maintidoc_ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  api:
+    <<: *application
+    command: ["api"]
+    environment:
+      MAINTIDOC_ETAPE4_DATA: /app/data/etape4
+      MAINTIDOC_SESSION_FILE: /run/maintidoc/web_session.json
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-maintidoc_local}
+      OLLAMA_URL: http://ollama:11434
+      MAINTIDOC_CPU_FAST: "1"
+      CHAT_MODEL: ${CHAT_MODEL:-qwen2.5:7b}
+      VISION_MODEL: ${VISION_MODEL:-qwen2.5vl:3b}
+      HF_HOME: /home/maintidoc/.cache/huggingface
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/etape4/web_session.json
+        target: /run/maintidoc/web_session.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - maintidoc_huggingface:/home/maintidoc/.cache/huggingface
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health', timeout=5).close()"]
+      interval: 10s
+      timeout: 7s
+      retries: 12
+      start_period: 20s
+
+  web:
+    <<: *application
+    command: ["web"]
+    environment:
+      MAINTIDOC_SESSION_FILE: /run/maintidoc/web_session.json
+      MAINTIDOC_BACKEND_URL: http://api:8004
+    ports:
+      - "127.0.0.1:8505:8505"
+    volumes:
+      - type: bind
+        source: ./data/etape4/web_session.json
+        target: /run/maintidoc/web_session.json
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8505/_stcore/health', timeout=5).close()"]
+      interval: 10s
+      timeout: 7s
+      retries: 12
+      start_period: 20s
+
+  bot:
+    <<: *application
+    command: ["bot"]
+    environment:
+      MAINTIDOC_ETAPE4_DATA: /run/maintidoc
+      MAINTIDOC_SESSION_FILE: /run/maintidoc/web_session.json
+      MAINTIDOC_BACKEND_URL: http://api:8004
+    volumes:
+      - type: bind
+        source: ./data/etape4/web_session.json
+        target: /run/maintidoc/web_session.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/etape4/discord_secret.json
+        target: /run/maintidoc/discord_secret.json
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  maintidoc_ollama:
+  maintidoc_huggingface:
