@@ -23,7 +23,7 @@ dependencies = [
     "python-telegram-bot>=22,<24",
     "requests>=2.32,<3",
     "streamlit>=1.41,<2",
-    "torch>=2.5,<3",
+    "torch==2.14.1",
     "transformers>=4.46,<5",
     "uvicorn>=0.34,<1",
 ]
@@ -32,3 +32,12 @@ dependencies = [
 dev = [
     "ruff>=0.17.8",
 ]
+
+# PyTorch CPU pour Linux ; Windows conserve sa source actuelle.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

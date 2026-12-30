@@ -71,6 +71,10 @@ class DiscordBackend:
                     messages.get(response.status_code, "Erreur du backend."),
                 )
             return response.json()
+        except httpx.ReadTimeout:
+            raise BotBackendError(
+                504, "Délai de réponse dépassé (10 min). Le traitement peut encore être en cours."
+            ) from None
         except httpx.HTTPError:
             raise BotBackendError(
                 503, "Backend inaccessible. Verifiez que MaintiDoc est lance."
