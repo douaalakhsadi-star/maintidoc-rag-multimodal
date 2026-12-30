@@ -11,7 +11,29 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from maintidoc.api.backend import create_app
+from maintidoc.api.documents import safe_answer
 from maintidoc.security.identities import IdentityDirectory
+
+
+class CitationTests(unittest.TestCase):
+    def test_api_expands_group_and_checks_document(self):
+        rows = [
+            {"label": label, "id": f"doc:{label}", "content": "Texte"}
+            for label in ("S2", "S3")
+        ]
+        result = {"answer": "Fait [S2, S3]", "sources": rows}
+        response = safe_answer(result, "doc")
+        self.assertEqual(response["answer"], "Fait [S2] [S3]")
+        self.assertEqual(len(response["sources"]), 2)
+        rows[1]["id"] = "other:S3"
+        self.assertEqual(safe_answer(result, "doc")["sources"], [])
+
+    def test_api_rejects_missing_group_members(self):
+        result = {
+            "answer": "Fait [S2, S3]. Suite [S1].",
+            "sources": [{"label": "S1", "id": "doc:1", "content": "Texte"}],
+        }
+        self.assertEqual(safe_answer(result, "doc")["sources"], [])
 
 
 class BackendTests(unittest.TestCase):

@@ -13,6 +13,7 @@ from fastapi import Depends, HTTPException
 from pydantic import Field
 
 from maintidoc.api.backend import AccountRequest
+from maintidoc.grounding import parse_citations
 
 
 class QuestionRequest(AccountRequest):
@@ -202,7 +203,7 @@ def safe_answer(result, document_id):
     """Verifier la provenance et les labels ; pas une preuve d'implication semantique."""
     answer = result.get("answer", "")
     rows = result.get("sources", [])
-    labels = set(re.findall(r"\[(S\d+)\]", answer))
+    answer, labels = parse_citations(answer)
     allowed = {row.get("label") for row in rows}
     valid = bool(labels) and labels.issubset(allowed)
     for row in rows:
