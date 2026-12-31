@@ -79,7 +79,7 @@ def ingest(path, store, progress=lambda value, message: None):
         pages=max(d.metadata["page"] for d in documents),
         warnings=reader.manifest["warnings"],
     )
-    progress(0.95, "Enregistrement transactionnel dans PGVector…")
+    progress(0.95, "Publication de l’index documentaire…")
     store.replace(digest, Path(path).name, SIGNATURE, stats, records)
     progress(1.0, "Indexation terminée.")
     return stats

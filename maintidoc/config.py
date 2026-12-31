@@ -14,5 +14,12 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 CHAT_MODEL = os.getenv("CHAT_MODEL", "qwen2.5:7b")
 VISION_MODEL = os.getenv("VISION_MODEL", "qwen2.5vl:3b")
 # Ces modèles et dimensions font partie du format de l'index.
-TEXT_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+INDEX_BACKEND = os.getenv("MAINTIDOC_INDEX", "pgvector")
+if INDEX_BACKEND not in {"pgvector", "qdrant"}:
+    raise ValueError("MAINTIDOC_INDEX inconnu")
+TEXT_MODEL = (
+    "bge-m3:567m"
+    if INDEX_BACKEND == "qdrant"
+    else "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+)
 CLIP_MODEL = "openai/clip-vit-base-patch32"

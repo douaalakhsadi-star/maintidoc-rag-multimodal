@@ -9,6 +9,7 @@
 !scripts/__init__.py
 !scripts/run_container.py
 !scripts/check_docker.py
+!scripts/corpus.py
 !app_maintidoc.py
 !bot_discord_etape4.py
 **/__pycache__/**

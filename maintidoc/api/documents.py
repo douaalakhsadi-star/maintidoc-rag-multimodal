@@ -256,7 +256,7 @@ def add_document_routes(
         except Exception:  # noqa: BLE001 - Frontiere HTTP : erreur explicite sans details internes.
             raise HTTPException(
                 status_code=503,
-                detail="Index documentaire indisponible. Verifiez PGVector.",
+                detail="Index documentaire indisponible. Verifiez le service vectoriel.",
             ) from None
         return {
             "documents": [
@@ -277,7 +277,7 @@ def add_document_routes(
         except Exception:  # noqa: BLE001 - Frontiere HTTP : erreur explicite sans details internes.
             raise HTTPException(
                 status_code=503,
-                detail="Reponse documentaire indisponible. Verifiez PGVector et Ollama.",
+                detail="Reponse documentaire indisponible. Verifiez le service vectoriel et Ollama.",
             ) from None
         # Une revocation pendant une inference longue doit aussi bloquer la reponse.
         directory.require_document(
@@ -332,7 +332,7 @@ def add_document_routes(
         except Exception:  # noqa: BLE001 - Frontiere HTTP : erreur explicite sans details internes.
             raise HTTPException(
                 status_code=503,
-                detail="Indexation interrompue. Verifiez PGVector et les modeles.",
+                detail="Indexation interrompue. Verifiez le service vectoriel et les modeles."
             ) from None
         directory.resolve(body.external_user_id, platform=platform)
         directory.grant_document(user.user_id, result["id"])

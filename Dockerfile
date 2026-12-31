@@ -22,7 +22,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     UV_CACHE_DIR=/root/.cache/uv uv sync --locked --no-dev --no-install-project \
     && .venv/bin/python -c "import torch; assert torch.version.cuda is None, 'PyTorch CPU attendu'"
 COPY maintidoc/ ./maintidoc/
-COPY scripts/__init__.py scripts/run_container.py scripts/check_docker.py ./scripts/
+COPY scripts/__init__.py scripts/run_container.py scripts/check_docker.py scripts/corpus.py ./scripts/
 COPY app_maintidoc.py bot_discord_etape4.py ./
 RUN mkdir -p /app/data /home/maintidoc/.cache/huggingface \
     && chown -R maintidoc:maintidoc /app/data /home/maintidoc

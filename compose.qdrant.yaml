@@ -1,0 +1,16 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.16.3
+    volumes:
+      - maintidoc_qdrant:/qdrant/storage
+    restart: unless-stopped
+  api:
+    image: maintidoc-local:bge
+    environment:
+      MAINTIDOC_INDEX: qdrant
+      QDRANT_URL: http://qdrant:6333
+    depends_on:
+      qdrant:
+        condition: service_started
+volumes:
+  maintidoc_qdrant:
