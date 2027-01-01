@@ -1,0 +1,536 @@
+{
+  "off": {
+    "summary": {
+      "ndcg_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "hit_at_1_percent": 100,
+      "mean_time_seconds": 1.700009306659922e-06
+    },
+    "details": [
+      {
+        "query_id": "9e4475e26277c586abb0cbeb761566f6785a571c36c4e9a89154b9177e5a6d38",
+        "query": "Quelle est la puissance nominale du moteur MX-150 ?",
+        "candidates": 4,
+        "time_seconds": 2.400018274784088e-06,
+        "scores": [
+          0.6511532,
+          0.43920708,
+          0.34423327,
+          0.2986797
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "66023228b93c1409c1d05fa314c36974aa61a05a08994c818271da975f45fa12",
+        "query": "Quel est le code documentaire de cette notice ?",
+        "candidates": 4,
+        "time_seconds": 2.500019036233425e-06,
+        "scores": [
+          0.58882433,
+          0.5154046,
+          0.49078026,
+          0.4721561
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "c0e527e45227056f3738df8f8c29776cdcc44d7aa60aefea7246da361ddc5776",
+        "query": "Quelle est la fréquence du contrôle périodique ?",
+        "candidates": 4,
+        "time_seconds": 2.00001522898674e-06,
+        "scores": [
+          0.6579582,
+          0.43224776,
+          0.41851026,
+          0.39728442
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "45250fac625346ddd0a690bf8cbaa2ea79afc031ae4fe66dabc9acf5263852a5",
+        "query": "Quels éléments sont vérifiés pendant le contrôle ?",
+        "candidates": 4,
+        "time_seconds": 1.9000144675374031e-06,
+        "scores": [
+          0.57341886,
+          0.4690112,
+          0.40730786,
+          0.39908588
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "790effca6aa7a5d21b0050d5d01a24b0a42879d6b3006920d4918bcb0cf36327",
+        "query": "Quelle est la référence du roulement ?",
+        "candidates": 4,
+        "time_seconds": 1.200009137392044e-06,
+        "scores": [
+          0.61433315,
+          0.3823739,
+          0.3789972,
+          0.3375042
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "25bab2d233f8939a0e7dceabb4d63681b68efb4f3f7303410e7c49d910c0ecc4",
+        "query": "Quel est le ticket associé au roulement ?",
+        "candidates": 4,
+        "time_seconds": 1.3999815564602613e-06,
+        "scores": [
+          0.5879259,
+          0.41536367,
+          0.3741501,
+          0.30661923
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "937c0383b28823b3b2543c73c46637bb4688db347509d4d1f6ee7ffcdc66b8f8",
+        "query": "Que signifie le code E17 ?",
+        "candidates": 4,
+        "time_seconds": 1.100008375942707e-06,
+        "scores": [
+          0.59445596,
+          0.4015181,
+          0.3811248,
+          0.33582604
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "2965cbf430ecf4d1753bbd7a66978e0de227a32ec1685be547b1957e518dbbb4",
+        "query": "Que signifie le code E24 ?",
+        "candidates": 4,
+        "time_seconds": 1.100008375942707e-06,
+        "scores": [
+          0.57424814,
+          0.39756274,
+          0.3519503,
+          0.33657992
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "base": {
+    "summary": {
+      "ndcg_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "hit_at_1_percent": 100,
+      "mean_time_seconds": 0.12356757499583182
+    },
+    "details": [
+      {
+        "query_id": "9e4475e26277c586abb0cbeb761566f6785a571c36c4e9a89154b9177e5a6d38",
+        "query": "Quelle est la puissance nominale du moteur MX-150 ?",
+        "candidates": 4,
+        "time_seconds": 0.3729522000066936,
+        "scores": [
+          10.445332527160645,
+          -6.284112453460693,
+          -5.747869491577148,
+          -7.075229167938232
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "66023228b93c1409c1d05fa314c36974aa61a05a08994c818271da975f45fa12",
+        "query": "Quel est le code documentaire de cette notice ?",
+        "candidates": 4,
+        "time_seconds": 0.0833394999790471,
+        "scores": [
+          -0.7696177363395691,
+          -6.988104343414307,
+          -4.469318389892578,
+          -5.477061748504639
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "c0e527e45227056f3738df8f8c29776cdcc44d7aa60aefea7246da361ddc5776",
+        "query": "Quelle est la fréquence du contrôle périodique ?",
+        "candidates": 4,
+        "time_seconds": 0.09140219999244437,
+        "scores": [
+          2.663874387741089,
+          -7.417230129241943,
+          -6.997598648071289,
+          -8.650191307067871
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "45250fac625346ddd0a690bf8cbaa2ea79afc031ae4fe66dabc9acf5263852a5",
+        "query": "Quels éléments sont vérifiés pendant le contrôle ?",
+        "candidates": 4,
+        "time_seconds": 0.08626929999445565,
+        "scores": [
+          -4.225665092468262,
+          -4.532891750335693,
+          -7.379434108734131,
+          -8.247361183166504
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "790effca6aa7a5d21b0050d5d01a24b0a42879d6b3006920d4918bcb0cf36327",
+        "query": "Quelle est la référence du roulement ?",
+        "candidates": 4,
+        "time_seconds": 0.08832260000053793,
+        "scores": [
+          4.925611972808838,
+          -6.0062174797058105,
+          -5.737241268157959,
+          -8.237730979919434
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "25bab2d233f8939a0e7dceabb4d63681b68efb4f3f7303410e7c49d910c0ecc4",
+        "query": "Quel est le ticket associé au roulement ?",
+        "candidates": 4,
+        "time_seconds": 0.09469979998539202,
+        "scores": [
+          2.995033025741577,
+          -6.022614002227783,
+          -6.204619407653809,
+          -8.08981990814209
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "937c0383b28823b3b2543c73c46637bb4688db347509d4d1f6ee7ffcdc66b8f8",
+        "query": "Que signifie le code E17 ?",
+        "candidates": 4,
+        "time_seconds": 0.09225260000675917,
+        "scores": [
+          7.912313938140869,
+          -7.688460350036621,
+          -7.908661365509033,
+          -9.733817100524902
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "2965cbf430ecf4d1753bbd7a66978e0de227a32ec1685be547b1957e518dbbb4",
+        "query": "Que signifie le code E24 ?",
+        "candidates": 4,
+        "time_seconds": 0.07930240000132471,
+        "scores": [
+          5.379415988922119,
+          -7.8697381019592285,
+          -7.813216686248779,
+          -9.763729095458984
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "finetuned": {
+    "summary": {
+      "ndcg_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "hit_at_1_percent": 100,
+      "mean_time_seconds": 0.10523547499542474
+    },
+    "details": [
+      {
+        "query_id": "9e4475e26277c586abb0cbeb761566f6785a571c36c4e9a89154b9177e5a6d38",
+        "query": "Quelle est la puissance nominale du moteur MX-150 ?",
+        "candidates": 4,
+        "time_seconds": 0.27300069999182597,
+        "scores": [
+          10.707602500915527,
+          -7.173709869384766,
+          -6.509164810180664,
+          -7.9228034019470215
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "66023228b93c1409c1d05fa314c36974aa61a05a08994c818271da975f45fa12",
+        "query": "Quel est le code documentaire de cette notice ?",
+        "candidates": 4,
+        "time_seconds": 0.09130110000842251,
+        "scores": [
+          -0.9521138668060303,
+          -7.837548732757568,
+          -4.973762512207031,
+          -6.20449686050415
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "c0e527e45227056f3738df8f8c29776cdcc44d7aa60aefea7246da361ddc5776",
+        "query": "Quelle est la fréquence du contrôle périodique ?",
+        "candidates": 4,
+        "time_seconds": 0.08353119998355396,
+        "scores": [
+          3.3635458946228027,
+          -8.216757774353027,
+          -7.823530673980713,
+          -9.377646446228027
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "45250fac625346ddd0a690bf8cbaa2ea79afc031ae4fe66dabc9acf5263852a5",
+        "query": "Quels éléments sont vérifiés pendant le contrôle ?",
+        "candidates": 4,
+        "time_seconds": 0.08231279999017715,
+        "scores": [
+          -4.958260536193848,
+          -5.161432266235352,
+          -8.188152313232422,
+          -9.030670166015625
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "790effca6aa7a5d21b0050d5d01a24b0a42879d6b3006920d4918bcb0cf36327",
+        "query": "Quelle est la référence du roulement ?",
+        "candidates": 4,
+        "time_seconds": 0.07297209999524057,
+        "scores": [
+          5.741391181945801,
+          -6.749597549438477,
+          -6.397838592529297,
+          -9.08813190460205
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "25bab2d233f8939a0e7dceabb4d63681b68efb4f3f7303410e7c49d910c0ecc4",
+        "query": "Quel est le ticket associé au roulement ?",
+        "candidates": 4,
+        "time_seconds": 0.07498070001020096,
+        "scores": [
+          3.6896603107452393,
+          -6.744632720947266,
+          -6.9138360023498535,
+          -8.823319435119629
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "937c0383b28823b3b2543c73c46637bb4688db347509d4d1f6ee7ffcdc66b8f8",
+        "query": "Que signifie le code E17 ?",
+        "candidates": 4,
+        "time_seconds": 0.07830869997269474,
+        "scores": [
+          8.680109977722168,
+          -8.570178031921387,
+          -8.701712608337402,
+          -10.267666816711426
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "query_id": "2965cbf430ecf4d1753bbd7a66978e0de227a32ec1685be547b1957e518dbbb4",
+        "query": "Que signifie le code E24 ?",
+        "candidates": 4,
+        "time_seconds": 0.08547650001128204,
+        "scores": [
+          6.203205108642578,
+          -8.734175682067871,
+          -8.601515769958496,
+          -10.284565925598145
+        ],
+        "ndcg_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "hit_at_1": 1,
+        "ranked_labels": [
+          2,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}
