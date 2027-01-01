@@ -1,0 +1,13 @@
+
+services:
+  api:
+    environment:
+      MAINTIDOC_RERANKER: ${MAINTIDOC_RERANKER:-off}
+      MAINTIDOC_RERANKER_MODEL: /app/models/reranker
+    volumes:
+      - type: bind
+        source: ./artifacts/reranker_cpu_pilote/model
+        target: /app/models/reranker
+        read_only: true
+        bind:
+          create_host_path: false

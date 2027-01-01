@@ -6,7 +6,7 @@ import psycopg
 from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
-from .config import DATA, DATABASE_URL
+from .config import DATA, DATABASE_URL, INDEX_BACKEND
 
 
 def original_table(document_id, metadata):
@@ -35,6 +35,13 @@ def vector(values):
 
 
 class Store:
+    def __new__(cls):
+        if cls is Store and INDEX_BACKEND == "qdrant":
+            from .qdrant_store import QdrantStore
+
+            return QdrantStore()
+        return super().__new__(cls)
+
     def connect(self):
         parameters = conninfo_to_dict(DATABASE_URL)
         # Docker publie PostgreSQL sur 127.0.0.1 ; ne pas tenter ::1 via localhost.

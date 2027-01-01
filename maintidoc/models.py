@@ -6,11 +6,34 @@ from pathlib import Path
 
 import requests
 
-from .config import CLIP_MODEL, OLLAMA_URL, TEXT_MODEL, VISION_MODEL
+from .config import CLIP_MODEL, INDEX_BACKEND, OLLAMA_URL, TEXT_MODEL, VISION_MODEL
+
+
+class BGE:
+    def get_text_embedding_batch(self, texts, show_progress=False):
+        vectors = []
+        for i in range(0, len(texts), 8):
+            batch = texts[i : i + 8]
+            response = requests.post(
+                OLLAMA_URL + "/api/embed",
+                json={"model": TEXT_MODEL, "input": batch, "truncate": False},
+                timeout=600,
+            )
+            response.raise_for_status()
+            rows = response.json()["embeddings"]
+            if len(rows) != len(batch) or any(len(row) != 1024 for row in rows):
+                raise ValueError("Réponse BGE-M3 incompatible.")
+            vectors.extend(rows)
+        return vectors
+
+    def get_query_embedding(self, query):
+        return self.get_text_embedding_batch([query])[0]
 
 
 @lru_cache(maxsize=1)
 def text_model():
+    if INDEX_BACKEND == "qdrant":
+        return BGE()
     from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 
     return HuggingFaceEmbedding(
