@@ -23,3 +23,17 @@ TEXT_MODEL = (
     else "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 )
 CLIP_MODEL = "openai/clip-vit-base-patch32"
+
+# Configuration du reranker
+RERANKER_MODE = os.getenv("MAINTIDOC_RERANKER", "off")
+
+if RERANKER_MODE not in {"off", "base", "finetuned"}:
+    raise ValueError("MAINTIDOC_RERANKER inconnu")
+
+RERANKER_MODEL_PATH = os.getenv(
+    "MAINTIDOC_RERANKER_MODEL",
+    str(ROOT / "artifacts/reranker_cpu_pilote/model"),
+)
+
+RERANKER_CANDIDATES = 10
+RERANKER_TOP_K = 5
