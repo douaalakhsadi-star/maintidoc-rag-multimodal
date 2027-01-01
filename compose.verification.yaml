@@ -1,0 +1,4 @@
+services:
+  api:
+    environment:
+      MAINTIDOC_VERIFY_ANSWER: "1"
