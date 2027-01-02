@@ -29,8 +29,49 @@ from .grounding import (
 from .models import clip_vector, text_model
 from .reranker import rerank
 
+# Identification des équipements industriels.
+_EQUIPMENT = re.compile(
+    r"(?<!RB-)\b[MP]X[-‐‑– ]\d{3}\b",
+    re.IGNORECASE,
+)
+
+# Identification des tickets de maintenance.
+_TICKET = re.compile(
+    r"\bTK-[MP]X-\d{3}\b",
+    re.IGNORECASE,
+)
+
+
+def _equipment_ids(text):
+    """Extraire les références des équipements."""
+
+    return {match[:2].upper() + "-" + match[-3:] for match in _EQUIPMENT.findall(text)}
+
+
+def _matches_equipment(row, expected):
+    """Vérifier que le passage correspond au bon équipement."""
+
+    metadata = row.get("metadata") or {}
+
+    names = set()
+
+    for key in (
+        "source",
+        "filename",
+        "file_name",
+        "name",
+        "model",
+        "modele",
+    ):
+        names.update(_equipment_ids(str(metadata.get(key, ""))))
+
+    content_ids = _equipment_ids(row.get("content", ""))
+
+    return (names | content_ids) == {expected}
+
 
 def ask(question, document_id, store, history=None, photo=None):
+
     cpu_fast = os.getenv("MAINTIDOC_CPU_FAST") == "1"
 
     brief = (
@@ -40,6 +81,7 @@ def ask(question, document_id, store, history=None, photo=None):
     )
 
     found, trace = {}, []
+
     lock = Lock()
 
     # Réponse contrôlée en cas d'incertitude.
@@ -77,8 +119,18 @@ def ask(question, document_id, store, history=None, photo=None):
         client_kwargs={"timeout": 600},
     )
 
+    # Identification de l'équipement demandé.
+    requested = _equipment_ids(question)
+
+    expected = next(iter(requested)) if len(requested) == 1 else None
+
     # Conservation des passages retrouvés.
     def remember(name, query, rows):
+
+        # Filtrage des équipements incompatibles.
+        if expected:
+            rows = [row for row in rows if _matches_equipment(row, expected)]
+
         with lock:
             for row in rows:
                 found[row["id"]] = row
@@ -162,12 +214,16 @@ def ask(question, document_id, store, history=None, photo=None):
                     }
                 )
 
-        return remember("search_text", query, rows)
+        return remember(
+            "search_text",
+            query,
+            rows,
+        )
 
     # Recherche dans les tableaux.
     @tool
     def search_tables(query: str) -> str:
-        """Recherche les tableaux pour les chiffres, comparaisons, résultats et mesures."""
+        """Recherche les tableaux pour les chiffres, comparaisons et mesures."""
 
         rows = store.search(
             text_model().get_query_embedding(query),
@@ -175,7 +231,11 @@ def ask(question, document_id, store, history=None, photo=None):
             kind="table",
         )
 
-        return remember("search_tables", query, rows)
+        return remember(
+            "search_tables",
+            query,
+            rows,
+        )
 
     # Recherche dans les descriptions des images.
     @tool
@@ -188,7 +248,11 @@ def ask(question, document_id, store, history=None, photo=None):
             kind="image",
         )
 
-        return remember("search_images", query, rows)
+        return remember(
+            "search_images",
+            query,
+            rows,
+        )
 
     # Recherche visuelle CLIP.
     @tool
@@ -202,7 +266,11 @@ def ask(question, document_id, store, history=None, photo=None):
             k=3,
         )
 
-        return remember("search_clip", query_english, rows)
+        return remember(
+            "search_clip",
+            query_english,
+            rows,
+        )
 
     # Recherche à partir d'une photo fournie.
     if photo:
@@ -267,7 +335,7 @@ def ask(question, document_id, store, history=None, photo=None):
             config={"recursion_limit": 12},
         )
 
-    # Aucun passage retrouvé.
+    # Aucun passage compatible retrouvé.
     if not found:
         return stop(UNKNOWN)
 
@@ -283,7 +351,7 @@ def ask(question, document_id, store, history=None, photo=None):
         for i, row in enumerate(sources, 1)
     ]
 
-    # Génération de la réponse avec gestion des incertitudes.
+    # Génération de la réponse.
     response = llm.invoke(
         [
             SystemMessage(
@@ -295,6 +363,14 @@ def ask(question, document_id, store, history=None, photo=None):
                     "Chaque affirmation factuelle doit citer "
                     "[S1], [S2], etc. "
                     "Utilise exclusivement les identifiants fournis. "
+                    "Consulter la référence d'un ticket existant est une "
+                    "recherche documentaire autorisée, sans création de ticket. "
+                    "Si la demande est précise et que les extraits donnent "
+                    "la réponse pour le bon équipement, cite-la directement. "
+                    "Vérifie la référence complète, préfixe et numéro. "
+                    "Ne transpose jamais une donnée d'un équipement à un autre. "
+                    "Si les sources concernent uniquement un autre équipement, "
+                    "écris uniquement INFORMATION ABSENTE. "
                     "Si la question est ambiguë et nécessite une "
                     "précision, écris uniquement QUESTION AMBIGUË. "
                     "Si l'information demandée est absente des extraits, "
@@ -332,7 +408,7 @@ def ask(question, document_id, store, history=None, photo=None):
         ]
     )
 
-    # Détection d'une absence d'information avant la réparation.
+    # Détection d'une absence d'information.
     refusal = abstention(response.content)
 
     if refusal:
@@ -409,6 +485,18 @@ def ask(question, document_id, store, history=None, photo=None):
     # Refuser une réponse sans citation valide.
     if not cited:
         return stop(UNKNOWN)
+
+    # Vérification de la référence de l'équipement.
+    if expected and (_equipment_ids(answer) - requested):
+        return stop(UNKNOWN)
+
+    # Vérification des tickets dans les sources citées.
+    for ticket in _TICKET.findall(answer):
+        if not any(
+            ticket.upper() in {t.upper() for t in _TICKET.findall(row["content"])}
+            for row in cited
+        ):
+            return stop(UNKNOWN)
 
     # Vérification spécifique des informations monétaires.
     if not supported_price(question, answer, cited):
